@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>💜 Valentine?</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="hearts" aria-hidden="true"></div>
+
+  <main class="card" id="card">
+    <div class="icon" aria-hidden="true">
+      <!-- heart icon -->
+      <svg width="72" height="72" viewBox="0 0 24 24" fill="none">
+        <path d="M12 21s-7.5-4.35-10-8.5C.2 9.6 1.4 6.9 4.2 6.2c1.6-.4 3.2.1 4.3 1.2L12 10.9l3.5-3.5c1.1-1.1 2.7-1.6 4.3-1.2 2.8.7 4 3.4 2.2 6.3C19.5 16.65 12 21 12 21Z"
+              fill="url(#g)"/>
+        <defs>
+          <linearGradient id="g" x1="2" y1="4" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#ff4d8d"/>
+            <stop offset="1" stop-color="#b84dff"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+
+    <h1 class="title" id="title">Will you be my Valentine, <span class="toName">Thanusha</span>?</h1>
+
+    <p class="subtitle" id="subtitle">
+      (No pressure… but the “No” button is a little shy 😄)
+    </p>
+
+    <div class="buttons" id="buttons">
+      <button class="btn yes" id="yesBtn">Yes! 💖</button>
+      <button class="btn no" id="noBtn">No 😬</button>
+    </div>
+
+    <p class="tiny" id="tiny"></p>
+
+    <footer class="footer">
+      <span>— Shibahar</span>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
