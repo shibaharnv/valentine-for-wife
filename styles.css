@@ -1,179 +1,182 @@
-:root{
-  --bg1:#2a0a47;
-  --bg2:#4a1570;
-  --bg3:#2b0b4d;
-  --card:#2a0f3fbf;
-  --text:#ffd6e7;
-  --muted:#f2b9d0cc;
-  --yes:#ff4d8d;
-  --yes2:#ff2f78;
-  --no:#1d1b22;
-  --shadow: 0 18px 60px rgba(0,0,0,.45);
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial;
+  overflow: hidden;
 }
 
-*{box-sizing:border-box}
-html,body{height:100%}
 body{
-  margin:0;
-  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
-  color:var(--text);
-  overflow:hidden;
-
   background:
     radial-gradient(1200px 800px at 30% 20%, rgba(255,77,141,.22), transparent 60%),
     radial-gradient(900px 700px at 75% 60%, rgba(184,77,255,.18), transparent 55%),
-    linear-gradient(135deg, var(--bg1), var(--bg2) 45%, var(--bg3));
+    linear-gradient(135deg, #2a0a47, #4a1570 45%, #2b0b4d);
+  color:#ffd6e7;
+  position: relative;
 }
 
+/* ✅ HEARTS NEVER BLOCK CLICKS */
+.hearts, .hearts * {
+  pointer-events: none !important;
+}
+
+/* Hearts container behind everything */
+.hearts{
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+}
+
+/* Card always above */
 .card{
-  position:relative;
-  width:min(760px, 92vw);
-  margin: 9vh auto 0;
-  padding: 42px 28px 28px;
+  position: relative;
+  z-index: 5;                 /* above hearts and above everything */
+  width: min(620px, 90vw);
+  margin: 6vh auto;
+  padding: 36px 28px;
   border-radius: 26px;
-  background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
+  background: rgba(255,255,255,.08);
   backdrop-filter: blur(14px);
-  box-shadow: var(--shadow);
-  text-align:center;
-  border: 1px solid rgba(255,255,255,.12);
+  text-align: center;
+  max-height: 88vh;
+  overflow-y: auto;
+  box-shadow: 0 18px 60px rgba(0,0,0,.45);
 }
 
-.icon{
-  display:flex;
-  justify-content:center;
-  margin-bottom: 8px;
-  filter: drop-shadow(0 10px 18px rgba(0,0,0,.35));
+/* Make sure buttons are clickable */
+.buttons, .btn{
+  position: relative;
+  z-index: 10;
 }
+
+.icon{ font-size: 36px; }
 
 .title{
-  font-size: clamp(28px, 4vw, 44px);
-  line-height:1.1;
-  margin: 10px 0 10px;
-  color: #ff7fb0;
+  color:#ff7fb0;
+  font-size: 36px;
+  line-height: 1.15;
+  margin: 12px 0;
   text-shadow: 0 8px 20px rgba(0,0,0,.35);
 }
 
 .toName{
   color:#ffd6e7;
+  font-weight: 800;
 }
 
 .subtitle{
-  margin:0 auto 22px;
-  max-width: 55ch;
-  color: var(--muted);
-  font-size: 15px;
+  color: rgba(255,255,255,.75);
 }
 
-.buttons{
-  position:relative;
-  display:flex;
-  justify-content:center;
-  gap: 14px;
-  margin-top: 8px;
-  min-height: 56px;
-}
+.buttons{ margin-top: 22px; }
 
 .btn{
-  border:0;
-  padding: 14px 22px;
+  padding: 14px 24px;
   border-radius: 999px;
+  border: none;
   font-weight: 700;
-  cursor:pointer;
-  transition: transform .12s ease, filter .12s ease;
+  cursor: pointer;
+  margin: 0 8px;
   box-shadow: 0 12px 22px rgba(0,0,0,.25);
-  user-select:none;
 }
 
-.btn:active{transform: scale(.98)}
-.btn:hover{filter: brightness(1.03)}
-
 .yes{
-  background: linear-gradient(180deg, var(--yes), var(--yes2));
-  color:#fff;
+  background: linear-gradient(180deg, #ff4d8d, #ff2f78);
+  color: white;
 }
 
 .no{
-  background: rgba(20,20,26,.9);
-  color:#e7e7ee;
-  position: relative; /* will be moved by JS */
+  background: #222;
+  color: white;
+  position: relative;
 }
 
 .tiny{
-  min-height: 22px;
-  margin: 14px 0 0;
+  margin-top: 12px;
+  min-height: 18px;
   color: rgba(255,255,255,.75);
-  font-size: 13px;
+}
+
+.afterYes{ margin-top: 22px; }
+
+.afterTitle{
+  color:#ff7fb0;
+  margin: 0;
+}
+
+.loveNote{
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: 18px;
+  background: rgba(255,255,255,.07);
+  text-align: left;
+  border: 1px solid rgba(255,255,255,.10);
+}
+
+.loveNote p{
+  white-space: pre-line;
+  margin: 0;
 }
 
 .footer{
-  margin-top: 24px;
-  opacity:.75;
-  font-size: 13px;
+  margin-top: 18px;
+  opacity: .8;
 }
 
-/* Floating hearts background */
-.hearts{
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  overflow:hidden;
+/* ✅ RIGHT SLIDESHOW hidden by default */
+.rightSlideshow{
+  display: none;              /* not visible at all on first page */
+  position: fixed;
+  top: 0;
+  right: 0;
+
+  width: 36vw;                /* ✅ wider so portraits fit better */
+  height: 100vh;
+
+  padding: 16px;
+  z-index: 3;                 /* behind card but above hearts */
+  background: rgba(0,0,0,.12);
+  border-left: 1px solid rgba(255,255,255,.12);
+
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  /* does not block clicks when hidden */
+  pointer-events: none;
 }
 
-.heart{
-  position:absolute;
-  bottom:-40px;
-  width: 14px;
-  height: 14px;
-  transform: rotate(45deg);
-  opacity:.85;
-  animation: floatUp linear forwards;
-  filter: drop-shadow(0 10px 12px rgba(0,0,0,.25));
-}
-.heart::before,
-.heart::after{
-  content:"";
-  position:absolute;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: inherit;
-}
-.heart::before{ left:-7px; top:0 }
-.heart::after{ left:0; top:-7px }
-
-@keyframes floatUp{
-  from{ transform: translateY(0) rotate(45deg); }
-  to{ transform: translateY(-115vh) rotate(45deg); }
+.rightSlideshow.show{
+  display: flex;
+  pointer-events: auto;
 }
 
-/* Confetti */
-.confetti{
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  overflow:hidden;
-}
-.confetti i{
-  position:absolute;
-  top:-20px;
-  width: 10px;
-  height: 18px;
-  opacity:.9;
-  transform: rotate(0deg);
-  animation: confettiFall linear forwards;
-}
-@keyframes confettiFall{
-  to{
-    transform: translateY(115vh) rotate(720deg);
-    opacity: 1;
-  }
+.rightFrame{
+  width: 100%;
+  height: 70%;
+  display: flex;
+  align-items: center;        /* ✅ center the image vertically */
+  justify-content: center;    /* ✅ center the image horizontally */
 }
 
-/* Success screen */
-.success .title{
-  color:#ff7fb0;
+.rightFrame img{
+  width: 100%;
+  height: 100%;
+  object-fit: contain;        /* ✅ never crops */
+  object-position: center;    /* ✅ shows full photo nicely */
+  border-radius: 18px;
+  background: rgba(0,0,0,.10);
+  border: 1px solid rgba(255,255,255,.10);
 }
-.success .subtitle{
-  font-size: 16px;
-  color: rgba(255,255,255,.82);
+
+.rightHint{
+  margin-top: 12px;
+  font-size: 14px;
+  color: rgba(255,255,255,.75);
+}
+
+/* Mobile: hide slideshow */
+@media (max-width: 900px){
+  .rightSlideshow.show{ display:none; }
 }

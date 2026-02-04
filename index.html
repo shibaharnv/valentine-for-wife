@@ -3,43 +3,59 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>💜 Valentine?</title>
+  <title>💜 Thanusha - Valentine</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+
+  <!-- Hearts layer (pure decoration, never blocks clicks) -->
   <div class="hearts" aria-hidden="true"></div>
 
-  <main class="card" id="card">
-    <div class="icon" aria-hidden="true">
-      <!-- heart icon -->
-      <svg width="72" height="72" viewBox="0 0 24 24" fill="none">
-        <path d="M12 21s-7.5-4.35-10-8.5C.2 9.6 1.4 6.9 4.2 6.2c1.6-.4 3.2.1 4.3 1.2L12 10.9l3.5-3.5c1.1-1.1 2.7-1.6 4.3-1.2 2.8.7 4 3.4 2.2 6.3C19.5 16.65 12 21 12 21Z"
-              fill="url(#g)"/>
-        <defs>
-          <linearGradient id="g" x1="2" y1="4" x2="22" y2="22" gradientUnits="userSpaceOnUse">
-            <stop stop-color="#ff4d8d"/>
-            <stop offset="1" stop-color="#b84dff"/>
-          </linearGradient>
-        </defs>
-      </svg>
-    </div>
+  <!-- Music (must exist: assets/music.mp3) -->
+  <audio id="bgMusic" preload="auto" loop>
+    <source src="assets/music.mp3" type="audio/mpeg" />
+  </audio>
 
-    <h1 class="title" id="title">Will you be my Valentine, <span class="toName">Thanusha</span>?</h1>
+  <!-- RIGHT SIDE SLIDESHOW (hidden until YES) -->
+  <aside class="rightSlideshow" id="rightSlideshow" aria-hidden="true">
+    <div class="rightFrame">
+      <img id="slideImage" src="" alt="Our memory" />
+    </div>
+    <div class="rightHint">💜 Our memories</div>
+  </aside>
+
+  <!-- CENTER CARD -->
+  <main class="card" id="card">
+    <div class="icon" aria-hidden="true">❤️</div>
+
+    <h1 class="title" id="title">
+      <span class="toName">Thanusha</span><br>
+      Will you be my Valentine, My Love?
+    </h1>
 
     <p class="subtitle" id="subtitle">
       (No pressure… but the “No” button is a little shy 😄)
     </p>
 
     <div class="buttons" id="buttons">
-      <button class="btn yes" id="yesBtn">Yes! 💖</button>
-      <button class="btn no" id="noBtn">No 😬</button>
+      <button class="btn yes" id="yesBtn" type="button">Yes! 💖</button>
+      <button class="btn no" id="noBtn" type="button">No 😬</button>
     </div>
 
     <p class="tiny" id="tiny"></p>
 
-    <footer class="footer">
-      <span>— Shibahar</span>
-    </footer>
+    <!-- AFTER YES -->
+    <section class="afterYes" id="afterYes" hidden>
+      <h2 class="afterTitle">Yay!!! 💕</h2>
+      <p class="afterSub">Music is playing… and our memories are on the right 💜</p>
+
+      <div class="loveNote">
+        <h3>💌 A note for you</h3>
+        <p id="loveNoteText"></p>
+      </div>
+    </section>
+
+    <footer class="footer">— Shibahar</footer>
   </main>
 
   <script src="app.js"></script>

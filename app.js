@@ -1,123 +1,101 @@
-/**
- * Valentine page interactions:
- * - No button escapes (moves away) when hovered/clicked
- * - After a few escapes show "You can't escape destiny!"
- * - Yes button triggers success screen + confetti
- */
-
 const yesBtn = document.getElementById("yesBtn");
 const noBtn  = document.getElementById("noBtn");
-const title  = document.getElementById("title");
+
+const title = document.getElementById("title");
 const subtitle = document.getElementById("subtitle");
-const tiny   = document.getElementById("tiny");
-const card   = document.getElementById("card");
+const tiny = document.getElementById("tiny");
 
+const afterYes = document.getElementById("afterYes");
+const loveNoteText = document.getElementById("loveNoteText");
+
+const bgMusic = document.getElementById("bgMusic");
+
+const rightSlideshow = document.getElementById("rightSlideshow");
+const slideImage = document.getElementById("slideImage");
+
+// ✅ Personal note
+const PERSONAL_MESSAGE = `
+You are my favorite person in this whole world. 💜
+Thank you for being with me, supporting me, and making life beautiful.
+I love you today, tomorrow, and always. ❤️
+
+Now… can I take you for a special date? 😄
+`;
+
+// ✅ Photo list (must exist in /assets)
+const PHOTOS = [
+  "assets/photo1.jpg",
+  "assets/photo2.jpg",
+  "assets/photo3.jpg",
+  "assets/photo4.jpg",
+];
+
+const INTERVAL_MS = 3500;
+let slideIndex = 0;
+let timerId = null;
+
+// No button escape (within button area)
 let escapes = 0;
-
-function rand(min, max){
-  return Math.random() * (max - min) + min;
-}
-
 function moveNoButton(){
   const buttons = document.getElementById("buttons");
   const rect = buttons.getBoundingClientRect();
 
-  // Keep it within buttons container area (with padding)
   const pad = 8;
   const maxX = rect.width - noBtn.offsetWidth - pad;
   const maxY = rect.height - noBtn.offsetHeight - pad;
 
-  const x = rand(pad, Math.max(pad, maxX));
-  const y = rand(pad, Math.max(pad, maxY));
+  const x = Math.random() * Math.max(pad, maxX);
+  const y = Math.random() * Math.max(pad, maxY);
 
   noBtn.style.position = "absolute";
   noBtn.style.left = `${x}px`;
-  noBtn.style.top  = `${y}px`;
+  noBtn.style.top = `${y}px`;
 
-  escapes += 1;
-
-  if(escapes >= 3){
-    title.textContent = "You can't escape destiny!";
-    subtitle.textContent = `Nice try 😄 The No button escaped ${escapes} times!`;
-    tiny.textContent = "Go on… you know what to click 💖";
-  } else {
-    tiny.textContent = `Oops! The No button escaped ${escapes} time${escapes===1?"":"s"}…`;
-  }
+  escapes++;
+  tiny.textContent = `Nope 😄 (${escapes})`;
 }
 
-function spawnHearts(){
-  const container = document.querySelector(".hearts");
-  const colors = [
-    "rgba(255,77,141,.95)",
-    "rgba(184,77,255,.9)",
-    "rgba(255,214,231,.85)",
-    "rgba(255,120,170,.9)"
-  ];
+// Start slideshow on right side
+function startSlideshow(){
+  if (!PHOTOS.length) return;
 
-  setInterval(() => {
-    const h = document.createElement("span");
-    h.className = "heart";
-    const size = rand(10, 18);
-    h.style.width = `${size}px`;
-    h.style.height = `${size}px`;
-    const left = rand(0, 100);
-    h.style.left = `${left}vw`;
-    h.style.background = colors[Math.floor(Math.random()*colors.length)];
+  // show first immediately
+  slideImage.src = PHOTOS[slideIndex];
 
-    const duration = rand(6, 12);
-    h.style.animationDuration = `${duration}s`;
+  // reset timer
+  if (timerId) clearInterval(timerId);
 
-    container.appendChild(h);
-
-    setTimeout(() => h.remove(), (duration + 0.5) * 1000);
-  }, 220);
+  timerId = setInterval(() => {
+    slideIndex = (slideIndex + 1) % PHOTOS.length;
+    slideImage.src = PHOTOS[slideIndex];
+  }, INTERVAL_MS);
 }
 
-function confettiBurst(){
-  const wrap = document.createElement("div");
-  wrap.className = "confetti";
-  document.body.appendChild(wrap);
+// YES click
+async function onYes(){
+  // play music (works because user gesture)
+  try { await bgMusic.play(); } catch(e) {}
 
-  const pieces = 120;
-  for(let i=0;i<pieces;i++){
-    const p = document.createElement("i");
-    p.style.left = `${rand(0, 100)}vw`;
-    p.style.animationDuration = `${rand(3.5, 6.5)}s`;
-    p.style.animationDelay = `${rand(0, 0.6)}s`;
-    p.style.borderRadius = `${rand(2, 8)}px`;
-    // random bright color
-    p.style.background = `hsl(${Math.floor(rand(0,360))} 90% 65%)`;
-    wrap.appendChild(p);
-  }
+  // hide buttons
+  const buttons = document.getElementById("buttons");
+  buttons.style.display = "none";
 
-  setTimeout(() => wrap.remove(), 8000);
+  // show after section
+  afterYes.hidden = false;
+  loveNoteText.textContent = PERSONAL_MESSAGE.trim();
+
+  // show right slideshow now
+  rightSlideshow.classList.add("show");
+  rightSlideshow.setAttribute("aria-hidden", "false");
+
+  // update header
+  title.textContent = "Yay!!! 💕";
+  subtitle.textContent = "I knew you'd say yes!";
+
+  startSlideshow();
 }
 
-function onYes(){
-  card.classList.add("success");
-  title.textContent = "Yay!!!";
-  subtitle.textContent = "I knew you'd say yes! 💕";
-  tiny.textContent = "You just made me the happiest person! 💖💖💖";
-
-  // Hide buttons, show a little extra hearts row
-  document.getElementById("buttons").style.display = "none";
-
-  const extra = document.createElement("div");
-  extra.style.marginTop = "14px";
-  extra.style.fontSize = "18px";
-  extra.textContent = "💜 💖 💞 💓 💗 💘";
-  card.appendChild(extra);
-
-  confettiBurst();
-}
-
-// Escape on hover + click (mobile)
-noBtn.addEventListener("mouseenter", moveNoButton);
-noBtn.addEventListener("click", (e) => {
-  e.preventDefault();
-  moveNoButton();
-});
-
+// Events
 yesBtn.addEventListener("click", onYes);
-
-spawnHearts();
+noBtn.addEventListener("mouseenter", moveNoButton);
+noBtn.addEventListener("click", (e) => { e.preventDefault(); moveNoButton(); });
